@@ -1,0 +1,679 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="SobraZeroM3Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Beneficiario">
+          <Key>
+            <PropertyRef Name="id_beneficiario" />
+          </Key>
+          <Property Name="id_beneficiario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nome" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="cpf" Type="varchar" MaxLength="14" Nullable="false" />
+          <Property Name="data_nascimento" Type="date" />
+          <Property Name="telefone" Type="varchar" MaxLength="20" />
+          <Property Name="endereco" Type="varchar" MaxLength="255" />
+          <Property Name="id_ong" Type="int" Nullable="false" />
+          <Property Name="ativo" Type="bit" Nullable="false" />
+          <Property Name="data_cadastro" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Categoria">
+          <Key>
+            <PropertyRef Name="id_categoria" />
+          </Key>
+          <Property Name="id_categoria" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nome" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="descricao" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Distribuicao">
+          <Key>
+            <PropertyRef Name="id_distribuicao" />
+          </Key>
+          <Property Name="id_distribuicao" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_doacao" Type="int" Nullable="false" />
+          <Property Name="id_beneficiario" Type="int" Nullable="false" />
+          <Property Name="id_usuario" Type="int" Nullable="false" />
+          <Property Name="data_distribuicao" Type="datetime" Nullable="false" />
+          <Property Name="quantidade_recebida" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="unidade" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="observacao" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Doacao">
+          <Key>
+            <PropertyRef Name="id_doacao" />
+          </Key>
+          <Property Name="id_doacao" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_restaurante" Type="int" Nullable="false" />
+          <Property Name="id_ong" Type="int" Nullable="false" />
+          <Property Name="id_usuario" Type="int" Nullable="false" />
+          <Property Name="data_doacao" Type="datetime" Nullable="false" />
+          <Property Name="status" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="observacao" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="ItemDoacao">
+          <Key>
+            <PropertyRef Name="id_item" />
+          </Key>
+          <Property Name="id_item" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_doacao" Type="int" Nullable="false" />
+          <Property Name="id_categoria" Type="int" Nullable="false" />
+          <Property Name="descricao" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="quantidade" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="unidade" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="data_validade" Type="date" />
+        </EntityType>
+        <EntityType Name="ONG">
+          <Key>
+            <PropertyRef Name="id_ong" />
+          </Key>
+          <Property Name="id_ong" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nome" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="cnpj" Type="varchar" MaxLength="18" Nullable="false" />
+          <Property Name="telefone" Type="varchar" MaxLength="20" />
+          <Property Name="email" Type="varchar" MaxLength="150" />
+          <Property Name="endereco" Type="varchar" MaxLength="255" />
+          <Property Name="cidade" Type="varchar" MaxLength="100" />
+          <Property Name="capacidade_diaria" Type="int" Nullable="false" />
+          <Property Name="ativo" Type="bit" Nullable="false" />
+          <Property Name="data_cadastro" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Restaurante">
+          <Key>
+            <PropertyRef Name="id_restaurante" />
+          </Key>
+          <Property Name="id_restaurante" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nome" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="cnpj" Type="varchar" MaxLength="18" Nullable="false" />
+          <Property Name="telefone" Type="varchar" MaxLength="20" />
+          <Property Name="email" Type="varchar" MaxLength="150" />
+          <Property Name="endereco" Type="varchar" MaxLength="255" />
+          <Property Name="cidade" Type="varchar" MaxLength="100" />
+          <Property Name="ativo" Type="bit" Nullable="false" />
+          <Property Name="data_cadastro" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Usuario">
+          <Key>
+            <PropertyRef Name="id_usuario" />
+          </Key>
+          <Property Name="id_usuario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nome" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="email" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="senha" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="perfil" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ativo" Type="bit" Nullable="false" />
+          <Property Name="data_cadastro" Type="datetime" Nullable="false" />
+          <Property Name="ultimo_acesso" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_Beneficiario_ONG">
+          <End Role="ONG" Type="Self.ONG" Multiplicity="1" />
+          <End Role="Beneficiario" Type="Self.Beneficiario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ONG">
+              <PropertyRef Name="id_ong" />
+            </Principal>
+            <Dependent Role="Beneficiario">
+              <PropertyRef Name="id_ong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Distribuicao_Beneficiario">
+          <End Role="Beneficiario" Type="Self.Beneficiario" Multiplicity="1" />
+          <End Role="Distribuicao" Type="Self.Distribuicao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Beneficiario">
+              <PropertyRef Name="id_beneficiario" />
+            </Principal>
+            <Dependent Role="Distribuicao">
+              <PropertyRef Name="id_beneficiario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Distribuicao_Doacao">
+          <End Role="Doacao" Type="Self.Doacao" Multiplicity="1" />
+          <End Role="Distribuicao" Type="Self.Distribuicao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Doacao">
+              <PropertyRef Name="id_doacao" />
+            </Principal>
+            <Dependent Role="Distribuicao">
+              <PropertyRef Name="id_doacao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Distribuicao_Usuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Distribuicao" Type="Self.Distribuicao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="id_usuario" />
+            </Principal>
+            <Dependent Role="Distribuicao">
+              <PropertyRef Name="id_usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Doacao_ONG">
+          <End Role="ONG" Type="Self.ONG" Multiplicity="1" />
+          <End Role="Doacao" Type="Self.Doacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ONG">
+              <PropertyRef Name="id_ong" />
+            </Principal>
+            <Dependent Role="Doacao">
+              <PropertyRef Name="id_ong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Doacao_Restaurante">
+          <End Role="Restaurante" Type="Self.Restaurante" Multiplicity="1" />
+          <End Role="Doacao" Type="Self.Doacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Restaurante">
+              <PropertyRef Name="id_restaurante" />
+            </Principal>
+            <Dependent Role="Doacao">
+              <PropertyRef Name="id_restaurante" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Doacao_Usuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Doacao" Type="Self.Doacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="id_usuario" />
+            </Principal>
+            <Dependent Role="Doacao">
+              <PropertyRef Name="id_usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ItemDoacao_Categoria">
+          <End Role="Categoria" Type="Self.Categoria" Multiplicity="1" />
+          <End Role="ItemDoacao" Type="Self.ItemDoacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categoria">
+              <PropertyRef Name="id_categoria" />
+            </Principal>
+            <Dependent Role="ItemDoacao">
+              <PropertyRef Name="id_categoria" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ItemDoacao_Doacao">
+          <End Role="Doacao" Type="Self.Doacao" Multiplicity="1" />
+          <End Role="ItemDoacao" Type="Self.ItemDoacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Doacao">
+              <PropertyRef Name="id_doacao" />
+            </Principal>
+            <Dependent Role="ItemDoacao">
+              <PropertyRef Name="id_doacao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SobraZeroM3ModelStoreContainer">
+          <EntitySet Name="Beneficiario" EntityType="Self.Beneficiario" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Categoria" EntityType="Self.Categoria" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Distribuicao" EntityType="Self.Distribuicao" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Doacao" EntityType="Self.Doacao" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ItemDoacao" EntityType="Self.ItemDoacao" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ONG" EntityType="Self.ONG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Restaurante" EntityType="Self.Restaurante" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Usuario" EntityType="Self.Usuario" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Beneficiario_ONG" Association="Self.FK_Beneficiario_ONG">
+            <End Role="ONG" EntitySet="ONG" />
+            <End Role="Beneficiario" EntitySet="Beneficiario" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Distribuicao_Beneficiario" Association="Self.FK_Distribuicao_Beneficiario">
+            <End Role="Beneficiario" EntitySet="Beneficiario" />
+            <End Role="Distribuicao" EntitySet="Distribuicao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Distribuicao_Doacao" Association="Self.FK_Distribuicao_Doacao">
+            <End Role="Doacao" EntitySet="Doacao" />
+            <End Role="Distribuicao" EntitySet="Distribuicao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Distribuicao_Usuario" Association="Self.FK_Distribuicao_Usuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Distribuicao" EntitySet="Distribuicao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Doacao_ONG" Association="Self.FK_Doacao_ONG">
+            <End Role="ONG" EntitySet="ONG" />
+            <End Role="Doacao" EntitySet="Doacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Doacao_Restaurante" Association="Self.FK_Doacao_Restaurante">
+            <End Role="Restaurante" EntitySet="Restaurante" />
+            <End Role="Doacao" EntitySet="Doacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Doacao_Usuario" Association="Self.FK_Doacao_Usuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Doacao" EntitySet="Doacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ItemDoacao_Categoria" Association="Self.FK_ItemDoacao_Categoria">
+            <End Role="Categoria" EntitySet="Categoria" />
+            <End Role="ItemDoacao" EntitySet="ItemDoacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ItemDoacao_Doacao" Association="Self.FK_ItemDoacao_Doacao">
+            <End Role="Doacao" EntitySet="Doacao" />
+            <End Role="ItemDoacao" EntitySet="ItemDoacao" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SobraZeroM3Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Beneficiario">
+          <Key>
+            <PropertyRef Name="id_beneficiario" />
+          </Key>
+          <Property Name="id_beneficiario" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nome" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="cpf" Type="String" MaxLength="14" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="data_nascimento" Type="DateTime" Precision="0" />
+          <Property Name="telefone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="endereco" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="id_ong" Type="Int32" Nullable="false" />
+          <Property Name="ativo" Type="Boolean" Nullable="false" />
+          <Property Name="data_cadastro" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="ONG" Relationship="Self.FK_Beneficiario_ONG" FromRole="Beneficiario" ToRole="ONG" />
+          <NavigationProperty Name="Distribuicao" Relationship="Self.FK_Distribuicao_Beneficiario" FromRole="Beneficiario" ToRole="Distribuicao" />
+        </EntityType>
+        <EntityType Name="Categoria">
+          <Key>
+            <PropertyRef Name="id_categoria" />
+          </Key>
+          <Property Name="id_categoria" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nome" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="descricao" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ItemDoacao" Relationship="Self.FK_ItemDoacao_Categoria" FromRole="Categoria" ToRole="ItemDoacao" />
+        </EntityType>
+        <EntityType Name="Distribuicao">
+          <Key>
+            <PropertyRef Name="id_distribuicao" />
+          </Key>
+          <Property Name="id_distribuicao" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_doacao" Type="Int32" Nullable="false" />
+          <Property Name="id_beneficiario" Type="Int32" Nullable="false" />
+          <Property Name="id_usuario" Type="Int32" Nullable="false" />
+          <Property Name="data_distribuicao" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="quantidade_recebida" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="unidade" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="observacao" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Beneficiario" Relationship="Self.FK_Distribuicao_Beneficiario" FromRole="Distribuicao" ToRole="Beneficiario" />
+          <NavigationProperty Name="Doacao" Relationship="Self.FK_Distribuicao_Doacao" FromRole="Distribuicao" ToRole="Doacao" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK_Distribuicao_Usuario" FromRole="Distribuicao" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="Doacao">
+          <Key>
+            <PropertyRef Name="id_doacao" />
+          </Key>
+          <Property Name="id_doacao" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_restaurante" Type="Int32" Nullable="false" />
+          <Property Name="id_ong" Type="Int32" Nullable="false" />
+          <Property Name="id_usuario" Type="Int32" Nullable="false" />
+          <Property Name="data_doacao" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="observacao" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Distribuicao" Relationship="Self.FK_Distribuicao_Doacao" FromRole="Doacao" ToRole="Distribuicao" />
+          <NavigationProperty Name="ONG" Relationship="Self.FK_Doacao_ONG" FromRole="Doacao" ToRole="ONG" />
+          <NavigationProperty Name="Restaurante" Relationship="Self.FK_Doacao_Restaurante" FromRole="Doacao" ToRole="Restaurante" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK_Doacao_Usuario" FromRole="Doacao" ToRole="Usuario" />
+          <NavigationProperty Name="ItemDoacao" Relationship="Self.FK_ItemDoacao_Doacao" FromRole="Doacao" ToRole="ItemDoacao" />
+        </EntityType>
+        <EntityType Name="ItemDoacao">
+          <Key>
+            <PropertyRef Name="id_item" />
+          </Key>
+          <Property Name="id_item" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_doacao" Type="Int32" Nullable="false" />
+          <Property Name="id_categoria" Type="Int32" Nullable="false" />
+          <Property Name="descricao" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="quantidade" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="unidade" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="data_validade" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Categoria" Relationship="Self.FK_ItemDoacao_Categoria" FromRole="ItemDoacao" ToRole="Categoria" />
+          <NavigationProperty Name="Doacao" Relationship="Self.FK_ItemDoacao_Doacao" FromRole="ItemDoacao" ToRole="Doacao" />
+        </EntityType>
+        <EntityType Name="ONG">
+          <Key>
+            <PropertyRef Name="id_ong" />
+          </Key>
+          <Property Name="id_ong" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nome" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="cnpj" Type="String" MaxLength="18" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="telefone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="endereco" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="cidade" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="capacidade_diaria" Type="Int32" Nullable="false" />
+          <Property Name="ativo" Type="Boolean" Nullable="false" />
+          <Property Name="data_cadastro" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Beneficiario" Relationship="Self.FK_Beneficiario_ONG" FromRole="ONG" ToRole="Beneficiario" />
+          <NavigationProperty Name="Doacao" Relationship="Self.FK_Doacao_ONG" FromRole="ONG" ToRole="Doacao" />
+        </EntityType>
+        <EntityType Name="Restaurante">
+          <Key>
+            <PropertyRef Name="id_restaurante" />
+          </Key>
+          <Property Name="id_restaurante" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nome" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="cnpj" Type="String" MaxLength="18" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="telefone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="endereco" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="cidade" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ativo" Type="Boolean" Nullable="false" />
+          <Property Name="data_cadastro" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Doacao" Relationship="Self.FK_Doacao_Restaurante" FromRole="Restaurante" ToRole="Doacao" />
+        </EntityType>
+        <EntityType Name="Usuario">
+          <Key>
+            <PropertyRef Name="id_usuario" />
+          </Key>
+          <Property Name="id_usuario" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nome" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="senha" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="perfil" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ativo" Type="Boolean" Nullable="false" />
+          <Property Name="data_cadastro" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ultimo_acesso" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Distribuicao" Relationship="Self.FK_Distribuicao_Usuario" FromRole="Usuario" ToRole="Distribuicao" />
+          <NavigationProperty Name="Doacao" Relationship="Self.FK_Doacao_Usuario" FromRole="Usuario" ToRole="Doacao" />
+        </EntityType>
+        <Association Name="FK_Beneficiario_ONG">
+          <End Role="ONG" Type="Self.ONG" Multiplicity="1" />
+          <End Role="Beneficiario" Type="Self.Beneficiario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ONG">
+              <PropertyRef Name="id_ong" />
+            </Principal>
+            <Dependent Role="Beneficiario">
+              <PropertyRef Name="id_ong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Distribuicao_Beneficiario">
+          <End Role="Beneficiario" Type="Self.Beneficiario" Multiplicity="1" />
+          <End Role="Distribuicao" Type="Self.Distribuicao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Beneficiario">
+              <PropertyRef Name="id_beneficiario" />
+            </Principal>
+            <Dependent Role="Distribuicao">
+              <PropertyRef Name="id_beneficiario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ItemDoacao_Categoria">
+          <End Role="Categoria" Type="Self.Categoria" Multiplicity="1" />
+          <End Role="ItemDoacao" Type="Self.ItemDoacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categoria">
+              <PropertyRef Name="id_categoria" />
+            </Principal>
+            <Dependent Role="ItemDoacao">
+              <PropertyRef Name="id_categoria" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Distribuicao_Doacao">
+          <End Role="Doacao" Type="Self.Doacao" Multiplicity="1" />
+          <End Role="Distribuicao" Type="Self.Distribuicao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Doacao">
+              <PropertyRef Name="id_doacao" />
+            </Principal>
+            <Dependent Role="Distribuicao">
+              <PropertyRef Name="id_doacao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Distribuicao_Usuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Distribuicao" Type="Self.Distribuicao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="id_usuario" />
+            </Principal>
+            <Dependent Role="Distribuicao">
+              <PropertyRef Name="id_usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Doacao_ONG">
+          <End Role="ONG" Type="Self.ONG" Multiplicity="1" />
+          <End Role="Doacao" Type="Self.Doacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ONG">
+              <PropertyRef Name="id_ong" />
+            </Principal>
+            <Dependent Role="Doacao">
+              <PropertyRef Name="id_ong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Doacao_Restaurante">
+          <End Role="Restaurante" Type="Self.Restaurante" Multiplicity="1" />
+          <End Role="Doacao" Type="Self.Doacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Restaurante">
+              <PropertyRef Name="id_restaurante" />
+            </Principal>
+            <Dependent Role="Doacao">
+              <PropertyRef Name="id_restaurante" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Doacao_Usuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Doacao" Type="Self.Doacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="id_usuario" />
+            </Principal>
+            <Dependent Role="Doacao">
+              <PropertyRef Name="id_usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ItemDoacao_Doacao">
+          <End Role="Doacao" Type="Self.Doacao" Multiplicity="1" />
+          <End Role="ItemDoacao" Type="Self.ItemDoacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Doacao">
+              <PropertyRef Name="id_doacao" />
+            </Principal>
+            <Dependent Role="ItemDoacao">
+              <PropertyRef Name="id_doacao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SobraZeroM3Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Beneficiario" EntityType="Self.Beneficiario" />
+          <EntitySet Name="Categoria" EntityType="Self.Categoria" />
+          <EntitySet Name="Distribuicao" EntityType="Self.Distribuicao" />
+          <EntitySet Name="Doacao" EntityType="Self.Doacao" />
+          <EntitySet Name="ItemDoacao" EntityType="Self.ItemDoacao" />
+          <EntitySet Name="ONG" EntityType="Self.ONG" />
+          <EntitySet Name="Restaurante" EntityType="Self.Restaurante" />
+          <EntitySet Name="Usuario" EntityType="Self.Usuario" />
+          <AssociationSet Name="FK_Beneficiario_ONG" Association="Self.FK_Beneficiario_ONG">
+            <End Role="ONG" EntitySet="ONG" />
+            <End Role="Beneficiario" EntitySet="Beneficiario" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Distribuicao_Beneficiario" Association="Self.FK_Distribuicao_Beneficiario">
+            <End Role="Beneficiario" EntitySet="Beneficiario" />
+            <End Role="Distribuicao" EntitySet="Distribuicao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ItemDoacao_Categoria" Association="Self.FK_ItemDoacao_Categoria">
+            <End Role="Categoria" EntitySet="Categoria" />
+            <End Role="ItemDoacao" EntitySet="ItemDoacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Distribuicao_Doacao" Association="Self.FK_Distribuicao_Doacao">
+            <End Role="Doacao" EntitySet="Doacao" />
+            <End Role="Distribuicao" EntitySet="Distribuicao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Distribuicao_Usuario" Association="Self.FK_Distribuicao_Usuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Distribuicao" EntitySet="Distribuicao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Doacao_ONG" Association="Self.FK_Doacao_ONG">
+            <End Role="ONG" EntitySet="ONG" />
+            <End Role="Doacao" EntitySet="Doacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Doacao_Restaurante" Association="Self.FK_Doacao_Restaurante">
+            <End Role="Restaurante" EntitySet="Restaurante" />
+            <End Role="Doacao" EntitySet="Doacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Doacao_Usuario" Association="Self.FK_Doacao_Usuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Doacao" EntitySet="Doacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ItemDoacao_Doacao" Association="Self.FK_ItemDoacao_Doacao">
+            <End Role="Doacao" EntitySet="Doacao" />
+            <End Role="ItemDoacao" EntitySet="ItemDoacao" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SobraZeroM3ModelStoreContainer" CdmEntityContainer="SobraZeroM3Entities">
+          <EntitySetMapping Name="Beneficiario">
+            <EntityTypeMapping TypeName="SobraZeroM3Model.Beneficiario">
+              <MappingFragment StoreEntitySet="Beneficiario">
+                <ScalarProperty Name="id_beneficiario" ColumnName="id_beneficiario" />
+                <ScalarProperty Name="nome" ColumnName="nome" />
+                <ScalarProperty Name="cpf" ColumnName="cpf" />
+                <ScalarProperty Name="data_nascimento" ColumnName="data_nascimento" />
+                <ScalarProperty Name="telefone" ColumnName="telefone" />
+                <ScalarProperty Name="endereco" ColumnName="endereco" />
+                <ScalarProperty Name="id_ong" ColumnName="id_ong" />
+                <ScalarProperty Name="ativo" ColumnName="ativo" />
+                <ScalarProperty Name="data_cadastro" ColumnName="data_cadastro" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Categoria">
+            <EntityTypeMapping TypeName="SobraZeroM3Model.Categoria">
+              <MappingFragment StoreEntitySet="Categoria">
+                <ScalarProperty Name="id_categoria" ColumnName="id_categoria" />
+                <ScalarProperty Name="nome" ColumnName="nome" />
+                <ScalarProperty Name="descricao" ColumnName="descricao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Distribuicao">
+            <EntityTypeMapping TypeName="SobraZeroM3Model.Distribuicao">
+              <MappingFragment StoreEntitySet="Distribuicao">
+                <ScalarProperty Name="id_distribuicao" ColumnName="id_distribuicao" />
+                <ScalarProperty Name="id_doacao" ColumnName="id_doacao" />
+                <ScalarProperty Name="id_beneficiario" ColumnName="id_beneficiario" />
+                <ScalarProperty Name="id_usuario" ColumnName="id_usuario" />
+                <ScalarProperty Name="data_distribuicao" ColumnName="data_distribuicao" />
+                <ScalarProperty Name="quantidade_recebida" ColumnName="quantidade_recebida" />
+                <ScalarProperty Name="unidade" ColumnName="unidade" />
+                <ScalarProperty Name="observacao" ColumnName="observacao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Doacao">
+            <EntityTypeMapping TypeName="SobraZeroM3Model.Doacao">
+              <MappingFragment StoreEntitySet="Doacao">
+                <ScalarProperty Name="id_doacao" ColumnName="id_doacao" />
+                <ScalarProperty Name="id_restaurante" ColumnName="id_restaurante" />
+                <ScalarProperty Name="id_ong" ColumnName="id_ong" />
+                <ScalarProperty Name="id_usuario" ColumnName="id_usuario" />
+                <ScalarProperty Name="data_doacao" ColumnName="data_doacao" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="observacao" ColumnName="observacao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ItemDoacao">
+            <EntityTypeMapping TypeName="SobraZeroM3Model.ItemDoacao">
+              <MappingFragment StoreEntitySet="ItemDoacao">
+                <ScalarProperty Name="id_item" ColumnName="id_item" />
+                <ScalarProperty Name="id_doacao" ColumnName="id_doacao" />
+                <ScalarProperty Name="id_categoria" ColumnName="id_categoria" />
+                <ScalarProperty Name="descricao" ColumnName="descricao" />
+                <ScalarProperty Name="quantidade" ColumnName="quantidade" />
+                <ScalarProperty Name="unidade" ColumnName="unidade" />
+                <ScalarProperty Name="data_validade" ColumnName="data_validade" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ONG">
+            <EntityTypeMapping TypeName="SobraZeroM3Model.ONG">
+              <MappingFragment StoreEntitySet="ONG">
+                <ScalarProperty Name="id_ong" ColumnName="id_ong" />
+                <ScalarProperty Name="nome" ColumnName="nome" />
+                <ScalarProperty Name="cnpj" ColumnName="cnpj" />
+                <ScalarProperty Name="telefone" ColumnName="telefone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="endereco" ColumnName="endereco" />
+                <ScalarProperty Name="cidade" ColumnName="cidade" />
+                <ScalarProperty Name="capacidade_diaria" ColumnName="capacidade_diaria" />
+                <ScalarProperty Name="ativo" ColumnName="ativo" />
+                <ScalarProperty Name="data_cadastro" ColumnName="data_cadastro" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Restaurante">
+            <EntityTypeMapping TypeName="SobraZeroM3Model.Restaurante">
+              <MappingFragment StoreEntitySet="Restaurante">
+                <ScalarProperty Name="id_restaurante" ColumnName="id_restaurante" />
+                <ScalarProperty Name="nome" ColumnName="nome" />
+                <ScalarProperty Name="cnpj" ColumnName="cnpj" />
+                <ScalarProperty Name="telefone" ColumnName="telefone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="endereco" ColumnName="endereco" />
+                <ScalarProperty Name="cidade" ColumnName="cidade" />
+                <ScalarProperty Name="ativo" ColumnName="ativo" />
+                <ScalarProperty Name="data_cadastro" ColumnName="data_cadastro" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Usuario">
+            <EntityTypeMapping TypeName="SobraZeroM3Model.Usuario">
+              <MappingFragment StoreEntitySet="Usuario">
+                <ScalarProperty Name="id_usuario" ColumnName="id_usuario" />
+                <ScalarProperty Name="nome" ColumnName="nome" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="senha" ColumnName="senha" />
+                <ScalarProperty Name="perfil" ColumnName="perfil" />
+                <ScalarProperty Name="ativo" ColumnName="ativo" />
+                <ScalarProperty Name="data_cadastro" ColumnName="data_cadastro" />
+                <ScalarProperty Name="ultimo_acesso" ColumnName="ultimo_acesso" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

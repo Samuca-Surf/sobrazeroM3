@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6b4793384ea2435997ce31854aae337a" Name="Diagram1">
+        <EntityTypeShape EntityType="SobraZeroM3Model.Beneficiario" Width="1.5" PointX="3" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SobraZeroM3Model.Categoria" Width="1.5" PointX="3" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="SobraZeroM3Model.Distribuicao" Width="1.5" PointX="5.25" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SobraZeroM3Model.Doacao" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SobraZeroM3Model.ItemDoacao" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="SobraZeroM3Model.ONG" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SobraZeroM3Model.Restaurante" Width="1.5" PointX="0.75" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SobraZeroM3Model.Usuario" Width="1.5" PointX="0.75" PointY="12.75" IsExpanded="true" />
+        <AssociationConnector Association="SobraZeroM3Model.FK_Beneficiario_ONG" ManuallyRouted="false" />
+        <AssociationConnector Association="SobraZeroM3Model.FK_Distribuicao_Beneficiario" ManuallyRouted="false" />
+        <AssociationConnector Association="SobraZeroM3Model.FK_ItemDoacao_Categoria" ManuallyRouted="false" />
+        <AssociationConnector Association="SobraZeroM3Model.FK_Distribuicao_Doacao" ManuallyRouted="false" />
+        <AssociationConnector Association="SobraZeroM3Model.FK_Distribuicao_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="SobraZeroM3Model.FK_Doacao_ONG" ManuallyRouted="false" />
+        <AssociationConnector Association="SobraZeroM3Model.FK_Doacao_Restaurante" ManuallyRouted="false" />
+        <AssociationConnector Association="SobraZeroM3Model.FK_Doacao_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="SobraZeroM3Model.FK_ItemDoacao_Doacao" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

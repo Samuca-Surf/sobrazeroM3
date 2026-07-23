@@ -1,0 +1,15 @@
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\bin\Debug\SobraZeroDashboard.exe.config
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\bin\Debug\SobraZeroDashboard.exe
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\bin\Debug\SobraZeroDashboard.pdb
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZeroDashboard.csproj.AssemblyReference.cache
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZeroDashboard.LoginForm.resources
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZeroDashboard.Properties.Resources.resources
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZeroDashboard.csproj.GenerateResource.cache
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZeroDashboard.csproj.CoreCompileInputs.cache
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZeroDashboard.exe
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZeroDashboard.pdb
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\bin\Debug\EntityFramework.dll
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\bin\Debug\EntityFramework.xml
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZer.930A3474.Up2Date
