@@ -41,8 +41,8 @@
             this.btnFiltrar = new System.Windows.Forms.Button();
             this.btnLimpar = new System.Windows.Forms.Button();
             this.panelTotal = new System.Windows.Forms.Panel();
-            this.lblTotal = new System.Windows.Forms.Label();
             this.lblTotalRes = new System.Windows.Forms.Label();
+            this.lblTotal = new System.Windows.Forms.Label();
             this.panelKg = new System.Windows.Forms.Panel();
             this.lblKgRes = new System.Windows.Forms.Label();
             this.lblKg = new System.Windows.Forms.Label();
@@ -54,16 +54,16 @@
             this.lblOngs = new System.Windows.Forms.Label();
             this.chartDoacaoMes = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.chartDistribuicaoCategoria = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            this.dtgRestaurantes = new System.Windows.Forms.DataGridView();
-            this.dtgOngs = new System.Windows.Forms.DataGridView();
+            this.dgvRestaurantes = new System.Windows.Forms.DataGridView();
+            this.dgvOngs = new System.Windows.Forms.DataGridView();
             this.panelTotal.SuspendLayout();
             this.panelKg.SuspendLayout();
             this.panelBeneficiados.SuspendLayout();
             this.panelOng.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chartDoacaoMes)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartDistribuicaoCategoria)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dtgRestaurantes)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dtgOngs)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRestaurantes)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOngs)).BeginInit();
             this.SuspendLayout();
             // 
             // dtpDe
@@ -128,15 +128,6 @@
             this.panelTotal.Size = new System.Drawing.Size(153, 97);
             this.panelTotal.TabIndex = 6;
             // 
-            // lblTotal
-            // 
-            this.lblTotal.AutoSize = true;
-            this.lblTotal.Location = new System.Drawing.Point(26, 9);
-            this.lblTotal.Name = "lblTotal";
-            this.lblTotal.Size = new System.Drawing.Size(95, 16);
-            this.lblTotal.TabIndex = 0;
-            this.lblTotal.Text = "Total doações";
-            // 
             // lblTotalRes
             // 
             this.lblTotalRes.AutoSize = true;
@@ -145,6 +136,15 @@
             this.lblTotalRes.Name = "lblTotalRes";
             this.lblTotalRes.Size = new System.Drawing.Size(0, 20);
             this.lblTotalRes.TabIndex = 1;
+            // 
+            // lblTotal
+            // 
+            this.lblTotal.AutoSize = true;
+            this.lblTotal.Location = new System.Drawing.Point(26, 9);
+            this.lblTotal.Name = "lblTotal";
+            this.lblTotal.Size = new System.Drawing.Size(95, 16);
+            this.lblTotal.TabIndex = 0;
+            this.lblTotal.Text = "Total doações";
             // 
             // panelKg
             // 
@@ -263,32 +263,32 @@
             this.chartDistribuicaoCategoria.TabIndex = 11;
             this.chartDistribuicaoCategoria.Text = "chart1";
             // 
-            // dtgRestaurantes
+            // dgvRestaurantes
             // 
-            this.dtgRestaurantes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dtgRestaurantes.Location = new System.Drawing.Point(3, 384);
-            this.dtgRestaurantes.Name = "dtgRestaurantes";
-            this.dtgRestaurantes.RowHeadersWidth = 51;
-            this.dtgRestaurantes.RowTemplate.Height = 24;
-            this.dtgRestaurantes.Size = new System.Drawing.Size(473, 230);
-            this.dtgRestaurantes.TabIndex = 12;
+            this.dgvRestaurantes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvRestaurantes.Location = new System.Drawing.Point(3, 384);
+            this.dgvRestaurantes.Name = "dgvRestaurantes";
+            this.dgvRestaurantes.RowHeadersWidth = 51;
+            this.dgvRestaurantes.RowTemplate.Height = 24;
+            this.dgvRestaurantes.Size = new System.Drawing.Size(473, 230);
+            this.dgvRestaurantes.TabIndex = 12;
             // 
-            // dtgOngs
+            // dgvOngs
             // 
-            this.dtgOngs.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dtgOngs.Location = new System.Drawing.Point(497, 384);
-            this.dtgOngs.Name = "dtgOngs";
-            this.dtgOngs.RowHeadersWidth = 51;
-            this.dtgOngs.RowTemplate.Height = 24;
-            this.dtgOngs.Size = new System.Drawing.Size(472, 230);
-            this.dtgOngs.TabIndex = 13;
+            this.dgvOngs.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvOngs.Location = new System.Drawing.Point(497, 384);
+            this.dgvOngs.Name = "dgvOngs";
+            this.dgvOngs.RowHeadersWidth = 51;
+            this.dgvOngs.RowTemplate.Height = 24;
+            this.dgvOngs.Size = new System.Drawing.Size(472, 230);
+            this.dgvOngs.TabIndex = 13;
             // 
             // DashboardControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.dtgOngs);
-            this.Controls.Add(this.dtgRestaurantes);
+            this.Controls.Add(this.dgvOngs);
+            this.Controls.Add(this.dgvRestaurantes);
             this.Controls.Add(this.chartDistribuicaoCategoria);
             this.Controls.Add(this.chartDoacaoMes);
             this.Controls.Add(this.panelOng);
@@ -314,8 +314,8 @@
             this.panelOng.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chartDoacaoMes)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartDistribuicaoCategoria)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dtgRestaurantes)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dtgOngs)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRestaurantes)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOngs)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -343,7 +343,7 @@
         private System.Windows.Forms.Label lblBeneficiados;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartDoacaoMes;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartDistribuicaoCategoria;
-        private System.Windows.Forms.DataGridView dtgRestaurantes;
-        private System.Windows.Forms.DataGridView dtgOngs;
+        private System.Windows.Forms.DataGridView dgvRestaurantes;
+        private System.Windows.Forms.DataGridView dgvOngs;
     }
 }

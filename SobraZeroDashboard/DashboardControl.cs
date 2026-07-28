@@ -97,9 +97,6 @@ namespace SobraZeroDashboard
             //grafico pizza
             #region grafico de pizza
             chartDistribuicaoCategoria.Series.Clear();
-
-
-
             /*
                 Tipo: Gráfico de pizza (pie chart) Posição: Lado direito da seção de gráficos
                 Dados:
@@ -109,21 +106,17 @@ namespace SobraZeroDashboard
                 A legenda deve ser exibida ao lado do gráfico com o nome da categoria e o percentual correspondente
              
              */
+
+
+
+
             #endregion
 
             #region dgv1
             CarregarTopRestaurantes();
             #endregion
             #region dgv2
-            /*
-             Ranking de ONGs
-            Posição: Lado direito da seção de rankings Título: "Top 5 — ONGs com Mais Beneficiários Atendidos"
-
-            Dados:
-            Lista as 5 ONGs com maior número de beneficiários distintos atendidos (tabela Distribuicao) dentro do período filtrado
-            Colunas: Posição, Nome da ONG, Beneficiários Atendidos, Capacidade Diária
-            A coluna Capacidade Diária deve exibir o valor do campo capacidade_diaria da tabela ONG
-             */
+            CarregarTopOngs();
             #endregion
 
         }
@@ -187,16 +180,20 @@ namespace SobraZeroDashboard
             Colunas: Posição (1º ao 5º), Nome do Restaurante, Total Doado (kg), Quantidade de Doações
             Ordenação: Decrescente por total doado em kg
              */
-            var ranking = SobraZeroM3Entities.GetInstance().ItemDoacao
+            var item = SobraZeroM3Entities.GetInstance().ItemDoacao
                 .Where(i => i.unidade == "kg"
                     && i.Doacao.data_doacao >= dataInicial
                     && i.Doacao.data_doacao <= dataFinal
-                ).GroupBy(i => i.Doacao.Restaurante)
+                );
+
+            var ranking = item
+                .GroupBy(i => i.Doacao.Restaurante)
                 .Select(g => new
                 {
                     Restaurante = g.Key.nome,
                     TotalDoado = g.Sum(i => i.quantidade),
-                    QuantidadeDoacooes = g.Select(x => x.Doacao.id_doacao).Distinct().Count()
+                    QuantidadeDoacooes = g.Select(x => x.Doacao.id_doacao)
+                    .Distinct().Count()
                 })
                 .OrderByDescending(x => x.TotalDoado)
                 .Take(5)
@@ -210,11 +207,221 @@ namespace SobraZeroDashboard
                 QuantidadeDoacoes = r.QuantidadeDoacooes
             }).ToList();
 
-            dtgRestaurantes.DataSource = tabela;
-            dtgRestaurantes.Columns["Posicao"].HeaderText = "Posição";
-            dtgRestaurantes.Columns["NomeRestaurante"].HeaderText = "Nome do Restaurante";
-            dtgRestaurantes.Columns["TotalDoado"].HeaderText = "Total Doado (kg)";
-            dtgRestaurantes.Columns["QuantidadeDoacoes"].HeaderText = "Quantidade de doações";
+            dgvRestaurantes.DataSource = tabela;
+            dgvRestaurantes.Columns["Posicao"].HeaderText = "Posição";
+            dgvRestaurantes.Columns["NomeRestaurante"].HeaderText = "Nome do Restaurante";
+            dgvRestaurantes.Columns["TotalDoado"].HeaderText = "Total Doado (kg)";
+            dgvRestaurantes.Columns["QuantidadeDoacoes"].HeaderText = "Quantidade de doações";
+        }
+
+        private void CarregarTopOngs()
+        {
+            /*
+            Ranking de ONGs
+           Posição: Lado direito da seção de rankings Título: "Top 5 — ONGs com Mais Beneficiários Atendidos"
+
+           Dados:
+           Lista as 5 ONGs com maior número de beneficiários distintos atendidos (tabela Distribuicao) dentro do período filtrado
+           Colunas: Posição, Nome da ONG, Beneficiários Atendidos, Capacidade Diária
+           A coluna Capacidade Diária deve exibir o valor do campo capacidade_diaria da tabela ONG
+            */
+
+            var distribuicao = SobraZeroM3Entities.GetInstance().Distribuicao
+                .Where(d => d.data_distribuicao >= dataInicial
+                && d.data_distribuicao <= dataFinal)
+                .GroupBy(d => d.Doacao.ONG)
+                .Select(g => new
+                {
+                    NomeOng = g.Key.nome,
+                    BeneficiariosAtendidos = g.Select(d => d.Beneficiario.id_beneficiario)
+                        .Distinct().Count(),
+                    CapacidadeDiaria = g.Key.capacidade_diaria
+                }).OrderByDescending(x => x.BeneficiariosAtendidos)
+                .Take(5)
+                .ToList();
+
+            var tabela = distribuicao.Select((r, index) => new
+            {
+                Posicao = $"{index + 1}º",
+                Nome = r.NomeOng,
+                Beneficiarios = r.BeneficiariosAtendidos,
+                CapacidadeDiaria = r.CapacidadeDiaria
+            }).ToList();
+
+            dgvOngs.DataSource = tabela;
+            dgvOngs.Columns["Posicao"].HeaderText = "Posição";
+            dgvOngs.Columns["Nome"].HeaderText = "ONG";
+            dgvOngs.Columns["Beneficiarios"].HeaderText = "Beneficiários";
+            dgvOngs.Columns["CapacidadeDiaria"].HeaderText = "Capacidade Diária";
+        }
+
+        private void CarregarGraficoPizza()
+        {
+            chartDistribuicaoCategoria.Series.Clear();
+            chartDistribuicaoCategoria.Legends.Clear();
+            chartDistribuicaoCategoria.ChartAreas.Clear();
+
+            chartDistribuicaoCategoria.ChartAreas.Add(new ChartArea());
+
+            Legend legenda = new Legend();
+            legenda.Docking = Docking.Right;
+            chartDistribuicaoCategoria.Legends.Add(legenda);
+
+            Series series = new Series();
+            series.ChartType = SeriesChartType.Pie;
+            series.IsValueShownAsLabel = true;
+
+            chartDistribuicaoCategoria.Series.Add(series);
+
+            //Buscar Dados
+            var categoria = SobraZeroM3Entities.GetInstance().ItemDoacao
+                .Where(i =>
+                    i.Doacao.id_usuario == _id_usuario
+                    && (i.Doacao.status == "Confirmada" || i.Doacao.status == "Distribuida")
+                    && i.unidade == "kg"
+                ).GroupBy(i => i.Categoria.nome)
+                .Select(g => new
+                {
+                    Categoria = g.Key,
+                    Quantidade = g.Sum(x => x.quantidade)
+                }).ToList();
+
+            decimal total = categoria.Sum(x => x.Quantidade);
+
+            //Agrupar menor de 2%
+            var dadosGraficos = new List<(string Categoria, decimal Quantidade)>();
+
+            decimal outros = 0;
+
+            foreach(var item in categoria)
+            {
+                decimal percentual = (item.Quantidade / total) * 100;
+
+                if( percentual < 2)
+                {
+                    outros += item.Quantidade;
+                }
+                else
+                {
+                    dadosGraficos.Add((item.Categoria, item.Quantidade));
+                }
+            }
+
+            if(outros > 0)
+            {
+                dadosGraficos.Add(("Outros", outros));
+            }
+
+            //criar fatias
+            foreach (var item in dadosGraficos)
+            {
+                decimal percentual = (item.Quantidade / total) * 100;
+
+                int ponto = series.Points.AddXY(item.Categoria, item.Quantidade);
+
+                series.Points[ponto].Label = $"{percentual:F1}%";
+
+                series.Points[ponto].LegendText = $"{item.Categoria} ({percentual:F1}%)";
+            }
+
+            series["PieLabelStyle"] = "Outside";
+            series["PieLineColor"] = "Black";
+
+            chartDistribuicaoCategoria.Legends[0].Alignment = StringAlignment.Near;
+
+            /*// Criar legenda
+            Legend legenda = new Legend();//
+            legenda.Docking = Docking.Right;
+            chartDistribuicaoCategoria.Legends.Add(legenda);
+
+
+            // Criar série pizza
+            Series pizza = new Series("Categorias");
+            pizza.ChartType = SeriesChartType.Pie;
+            pizza.IsValueShownAsLabel = true;
+
+            chartDistribuicaoCategoria.Series.Add(pizza);
+
+
+            // Buscar dados
+            var categorias = SobraZeroM3Entities.GetInstance().ItemDoacao
+                .Where(i =>
+                    i.Doacao.id_usuario == _id_usuario &&
+                    (i.Doacao.status == "Confirmada" ||
+                     i.Doacao.status == "Distribuída") &&
+                    i.unidade == "kg"
+                )
+                .GroupBy(i => i.Alimento.Categoria.nome)
+                .Select(g => new
+                {
+                    Categoria = g.Key,
+                    Quantidade = g.Sum(x => x.quantidade)
+                })
+                .ToList();
+
+
+            // Total geral
+            decimal total = categorias.Sum(x => x.Quantidade);
+
+
+            // Agrupar menores que 2%
+            var dadosGrafico = new List<(string Categoria, decimal Quantidade)>();
+
+            decimal outros = 0;
+
+            foreach (var item in categorias)
+            {
+                decimal percentual = (item.Quantidade / total) * 100;
+
+                if (percentual < 2)
+                {
+                    outros += item.Quantidade;
+                }
+                else
+                {
+                    dadosGrafico.Add((item.Categoria, item.Quantidade));
+                }
+            }
+
+
+            // Adicionar Outros
+            if (outros > 0)
+            {
+                dadosGrafico.Add(("Outros", outros));
+            }
+
+
+            // Criar fatias
+            foreach (var item in dadosGrafico)
+            {
+                decimal percentual = (item.Quantidade / total) * 100;
+
+                int ponto = pizza.Points.AddXY(
+                    item.Categoria,
+                    item.Quantidade
+                );
+
+
+                // Texto da fatia
+                pizza.Points[ponto].Label =
+                    $"{percentual:F1}%";
+
+
+                // Texto da legenda
+                pizza.Points[ponto].LegendText =
+                    $"{item.Categoria} ({percentual:F1}%)";
+            }
+
+
+            // Configurações visuais
+            pizza["PieLabelStyle"] = "Outside";
+            pizza["PieLineColor"] = "Black";
+
+            chartDistribuicaoCategoria.Legends[0].Alignment =
+                StringAlignment.Near;
+
+
+            #endregion*/
         }
 
     }

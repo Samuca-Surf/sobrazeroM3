@@ -13,3 +13,6 @@ C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\bin\
 C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\bin\Debug\EntityFramework.xml
 C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\bin\Debug\EntityFramework.SqlServer.xml
 C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZer.930A3474.Up2Date
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZeroDashboard.DashboardControl.resources
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZeroDashboard.PrincipalForm.resources
+C:\Users\samuel_mesquita\source\repos\SobraZeroDashboard\SobraZeroDashboard\obj\Debug\SobraZeroDashboard.DoacoesForm.resources
